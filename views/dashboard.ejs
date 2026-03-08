@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>📚 Resource Library</h2>
+
+<div>
+
+<a href="/">Home</a>
+<a href="/add">Add Resource</a>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h1>My Dashboard</h1>
+
+<div class="card-container">
+
+<% resources.forEach(r => { %>
+
+<div class="card">
+
+<h3><%= r.title %></h3>
+
+<p>Type: <%= r.type %></p>
+
+<p>Author: <%= r.author %></p>
+
+<form action="/delete/<%= r.id %>" method="POST">
+
+<button class="delete-btn">Delete</button>
+
+</form>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</div>
+
+</body>
+</html>
